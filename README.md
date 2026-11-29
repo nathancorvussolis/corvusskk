@@ -1,5 +1,5 @@
 
-# CorvusSKK ver. 3.3.4
+# CorvusSKK ver. 3.3.5
 
 ![](installer/resource-md/logo.png) Windowsで動作するSKK風のIMEです。
 
@@ -42,6 +42,7 @@ corvusskk-X.Y.Z.exe を実行してください。 (X, Y, Z はバージョン�
 * 共通
 
     * %SystemRoot%\IME\IMCRVSKK
+    * %ProgramData%\Microsoft\Windows\Start Menu\Programs\CorvusSKK
 
 
 ### アンインストール
@@ -890,7 +891,7 @@ ASCII, JIS X 0201, JIS X 0213に変換できない文字が含まれていた場
 
 ### 開発環境
 
-Visual Studio Community 2022 17.14.38
+Visual Studio Community 2022 17.14.45
 
 * Desktop development with C++
 
@@ -902,9 +903,9 @@ Visual Studio Community 2022 17.14.38
         * C++ ATL for latest v143 build tools (x86 & x64)
         * C++ ATL for latest v143 build tools (ARM64/ARM64EC)
 
-Inno Setup 7.1.0
+Inno Setup 7.1.1
 
-pandoc 3.10.2
+pandoc 3.14
 
 
 ### ビルド手順
