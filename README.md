@@ -1,5 +1,5 @@
 
-# CorvusSKK ver. 3.3.5
+# CorvusSKK ver. 3.3.6
 
 ![](installer/resource-md/logo.png) Windowsで動作するSKK風のIMEです。
 
