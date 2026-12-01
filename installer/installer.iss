@@ -114,9 +114,9 @@ Root: HKLM64; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"; \
 ; regserverフラグの代替処理
 ;
 ; ・インストール/アップグレード
-;   1) PrepareToInstallイベントで旧DLLを登録解除, リネーム, 再起動後の削除を予約
+;   1) PrepareToInstallイベントで旧DLLをリネーム, 再起動後の削除を予約
 ;   2) [Files]で新DLLをインストール
-;   3) [Run]で新DLLを登録
+;   3) [Run]で新DLLを上書き登録
 ;   4) 再起動後に旧DLLが削除
 ;
 ; ・アンインストール
@@ -142,7 +142,7 @@ Filename: "{sys}\regsvr32.exe"; Parameters: "/u /s ""{sys}\{#MyAppDir}\imcrvtip.
 const
   TipFilePath = '{sys}\{#MyAppDir}\imcrvtip.dll';
 
-// 旧バージョンのDLLを登録解除, リネーム, 再起動後の削除を予約
+// 旧バージョンのDLLをリネーム, 再起動後の削除を予約
 function UninstallExistingServerDLL(const Is64Bit: Boolean; const FilePath: String): String;
 var
   RedirFilePath: String;
@@ -159,15 +159,6 @@ begin
   end;
   Log('Server DLL found. ' + RedirFilePath);
 
-  // 登録解除
-  if UnregisterServer(Is64Bit, RedirFilePath, False) then
-  begin
-    Log('Successfully unregistered server DLL. ' + RedirFilePath);
-  end else begin
-    Log('Failed to unregister server DLL. ' + RedirFilePath);
-    Result := 'Failed to unregister server DLL. ' + RedirFilePath;
-    Exit;
-  end;
   // リネーム
   if RenameFile(RedirFilePath, TempFilePath) then
   begin
