@@ -14,6 +14,11 @@ BOOL CCandidateWindow::_Create(HWND hwndParent, CCandidateWindow *pCandidateWind
 	_depth = depth;
 	_dwUIElementId = dwUIElementId;
 
+	if (depth > 0)
+	{
+		_SetLayout(TRUE);
+	}
+
 	if (_hwndParent != nullptr)
 	{
 		_hwnd = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE,
