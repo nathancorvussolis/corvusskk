@@ -1,5 +1,5 @@
 
-# CorvusSKK ver. 3.3.6
+# CorvusSKK ver. 3.3.7
 
 ![](installer/resource-md/logo.png) Windowsで動作するSKK風のIMEです。
 
@@ -747,6 +747,8 @@ Emacs Lispのプログラム実行変換に対応していますが、あくま�
 
 Emacs Lisp 辞書ファイル (SKK-JISYO.lisp) などが必要です。 https://github.com/skk-dev/dict/blob/master/SKK-JISYO.lisp
 
+関数の引数は31まで、深さは8までに制限しています。
+
 以下のシンボルに大体対応しています。
 
 | 名称 | 説明 |
@@ -891,7 +893,7 @@ ASCII, JIS X 0201, JIS X 0213に変換できない文字が含まれていた場
 
 ### 開発環境
 
-Visual Studio Community 2022 17.14.45
+Visual Studio Community 2022 17.14.47
 
 * Desktop development with C++
 
@@ -905,7 +907,7 @@ Visual Studio Community 2022 17.14.45
 
 Inno Setup 7.1.1
 
-pandoc 3.14
+pandoc 3.15
 
 
 ### ビルド手順

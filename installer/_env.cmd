@@ -1,4 +1,4 @@
 
-set VERSION=3.3.6
+set VERSION=3.3.7
 
 set OUTDIR=build
